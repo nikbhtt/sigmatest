@@ -1,0 +1,19 @@
+title: Successful SSH login as root from outside the management network
+id: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e06
+status: experimental
+description: Direct root logins bypass per-user accountability. Logins from the management subnet are expected; anything else needs a reason.
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1078.003
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    program: sshd
+    message|startswith: 'Accepted '
+    message|contains: ' for root from '
+  filter_mgmt:
+    src_ip|cidr: '10.20.0.0/16'
+  condition: selection and not filter_mgmt

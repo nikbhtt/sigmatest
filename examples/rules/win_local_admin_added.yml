@@ -1,0 +1,22 @@
+title: User added to the local Administrators group from the command line
+id: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e04
+status: experimental
+description: Adding an account to local Administrators with net.exe is a quick way to keep elevated access; it should go through change management, not ad hoc commands.
+level: high
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_args:
+    CommandLine|contains|all:
+      - 'localgroup'
+      - 'administrators'
+      - '/add'
+  condition: selection_image and selection_args

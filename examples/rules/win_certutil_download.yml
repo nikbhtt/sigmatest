@@ -1,0 +1,23 @@
+title: Certutil used to download a file
+id: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e02
+status: experimental
+description: certutil.exe is a certificate tool, but its URL cache option can fetch arbitrary files from the internet, which makes it a common living-off-the-land downloader.
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\certutil.exe'
+  dl_urlcache:
+    CommandLine|contains|all:
+      - 'urlcache'
+      - 'http'
+  dl_verifyctl:
+    CommandLine|contains|all:
+      - 'verifyctl'
+      - 'http'
+  condition: selection_image and 1 of dl_*

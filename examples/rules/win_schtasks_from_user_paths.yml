@@ -1,0 +1,27 @@
+title: Scheduled task created that runs a script or a file from a user-writable folder
+id: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e05
+status: experimental
+description: Scheduled tasks are a common persistence method. Tasks pointing at Temp, Public or script files are worth a look; tasks from software installers usually point at Program Files.
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  susp_path:
+    CommandLine|contains:
+      - '\AppData\Local\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  susp_script:
+    CommandLine|contains:
+      - '.ps1'
+      - '.vbs'
+      - '.hta'
+      - 'mshta'
+  condition: selection and 1 of susp_*

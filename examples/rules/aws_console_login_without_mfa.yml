@@ -1,0 +1,19 @@
+title: AWS console login without MFA
+id: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e08
+status: experimental
+description: A successful console login by an IAM user without MFA means one stolen password is enough to get in. Federated (SSO) logins are excluded because MFA is enforced by the identity provider.
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    additionalEventData.MFAUsed: 'No'
+    responseElements.ConsoleLogin: Success
+  filter_federated:
+    userIdentity.type: AssumedRole
+  condition: selection and not filter_federated

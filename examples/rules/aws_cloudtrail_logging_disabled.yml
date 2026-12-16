@@ -1,0 +1,21 @@
+title: CloudTrail logging stopped or trail deleted
+id: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e07
+status: experimental
+description: Turning off CloudTrail removes the audit record of everything that happens next. Failed attempts are excluded because they changed nothing, though they may deserve a separate low-level alert.
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1562.008
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - StopLogging
+      - DeleteTrail
+      - UpdateTrail
+  filter_failed:
+    errorCode|exists: true
+  condition: selection and not filter_failed
