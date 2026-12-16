@@ -1,0 +1,23 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e06
+match:
+  - name: root from the internet
+    event:
+      program: sshd
+      message: 'Accepted publickey for root from 198.51.100.23 port 51122 ssh2'
+      src_ip: 198.51.100.23
+no_match:
+  - name: root from management subnet
+    event:
+      program: sshd
+      message: 'Accepted publickey for root from 10.20.4.7 port 40022 ssh2'
+      src_ip: 10.20.4.7
+  - name: normal user login
+    event:
+      program: sshd
+      message: 'Accepted password for deploy from 198.51.100.23 port 51122 ssh2'
+      src_ip: 198.51.100.23
+  - name: failed root login
+    event:
+      program: sshd
+      message: 'Failed password for root from 198.51.100.23 port 51122 ssh2'
+      src_ip: 198.51.100.23

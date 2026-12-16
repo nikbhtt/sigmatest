@@ -1,0 +1,21 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e07
+match:
+  - name: StopLogging succeeded
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: StopLogging
+      userIdentity: {type: IAMUser, userName: ci-bot}
+  - name: trail deleted
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: DeleteTrail
+no_match:
+  - name: StopLogging denied
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: StopLogging
+      errorCode: AccessDenied
+  - name: reading trail status
+    event:
+      eventSource: cloudtrail.amazonaws.com
+      eventName: GetTrailStatus

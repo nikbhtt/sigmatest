@@ -1,0 +1,19 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e01
+match:
+  - name: short -enc flag
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA'
+  - name: pwsh with /EncodedCommand
+    event:
+      Image: 'C:\Program Files\PowerShell\7\pwsh.exe'
+      CommandLine: 'pwsh /EncodedCommand ZwBlAHQALQBwAHIAbwBjAGUAcwBzAA=='
+no_match:
+  - name: normal script run
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -File C:\scripts\backup.ps1'
+  - name: base64 string but not PowerShell
+    event:
+      Image: 'C:\Windows\System32\cmd.exe'
+      CommandLine: 'cmd /c echo -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA'

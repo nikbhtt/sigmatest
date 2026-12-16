@@ -1,0 +1,19 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e04
+match:
+  - name: net localgroup add
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net localgroup Administrators svc_backup /add'
+  - name: net1 variant
+    event:
+      Image: 'C:\Windows\System32\net1.exe'
+      CommandLine: 'net1 localgroup administrators eviluser /ADD'
+no_match:
+  - name: listing members
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net localgroup administrators'
+  - name: removing a member
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net localgroup administrators olduser /delete'

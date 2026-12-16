@@ -1,0 +1,20 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e03
+match:
+  - name: IIS worker starts cmd
+    event:
+      ParentImage: 'C:\Windows\System32\inetsrv\w3wp.exe'
+      Image: 'C:\Windows\System32\cmd.exe'
+      CommandLine: 'cmd.exe /c whoami /all'
+  - name: Tomcat starts whoami
+    event:
+      ParentImage: 'C:\Tomcat\bin\tomcat9.exe'
+      Image: 'C:\Windows\System32\whoami.exe'
+no_match:
+  - name: IIS starts its own compiler
+    event:
+      ParentImage: 'C:\Windows\System32\inetsrv\w3wp.exe'
+      Image: 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+  - name: admin opens cmd from Explorer
+    event:
+      ParentImage: 'C:\Windows\explorer.exe'
+      Image: 'C:\Windows\System32\cmd.exe'

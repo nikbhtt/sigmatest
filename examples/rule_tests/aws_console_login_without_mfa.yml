@@ -1,0 +1,27 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e08
+match:
+  - name: IAM user without MFA
+    event:
+      eventName: ConsoleLogin
+      userIdentity: {type: IAMUser, userName: alice}
+      additionalEventData: {MFAUsed: 'No'}
+      responseElements: {ConsoleLogin: Success}
+no_match:
+  - name: IAM user with MFA
+    event:
+      eventName: ConsoleLogin
+      userIdentity: {type: IAMUser, userName: alice}
+      additionalEventData: {MFAUsed: 'Yes'}
+      responseElements: {ConsoleLogin: Success}
+  - name: SSO login
+    event:
+      eventName: ConsoleLogin
+      userIdentity: {type: AssumedRole}
+      additionalEventData: {MFAUsed: 'No'}
+      responseElements: {ConsoleLogin: Success}
+  - name: failed login
+    event:
+      eventName: ConsoleLogin
+      userIdentity: {type: IAMUser, userName: alice}
+      additionalEventData: {MFAUsed: 'No'}
+      responseElements: {ConsoleLogin: Failure}

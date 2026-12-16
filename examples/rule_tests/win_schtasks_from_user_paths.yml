@@ -1,0 +1,19 @@
+rule: 7f0c2a10-5b1e-4c55-9e0a-1a2b3c4d5e05
+match:
+  - name: task runs from Temp
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /create /sc minute /mo 5 /tn upd /tr C:\Users\bob\AppData\Local\Temp\u.exe'
+  - name: task runs a VBS script
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /create /sc onlogon /tn sync /tr "wscript C:\tools\sync.vbs"'
+no_match:
+  - name: normal task from Program Files
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /create /sc daily /tn backup /tr "C:\Program Files\Backup\backup.exe"'
+  - name: querying tasks
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks /query /fo LIST'
